@@ -17,7 +17,11 @@ int main()
     int c = 0;
 
     // Not storing last int value
-    while (ss >> a >> ch || !ss.eof()) x.push_back(a); c += 1;
+    while (!ss.eof()) {
+        ss >> a >> ch;
+        x.push_back(a); 
+        c += 1;
+    }
 
     for (int i = 0; i < c; i++)
     {
