@@ -4,6 +4,7 @@
 """
 if __name__ == '__main__':
     python_students = list()
+
     for _ in range(int(input())):
         name = input()
         score = float(input())
@@ -25,11 +26,13 @@ if __name__ == '__main__':
         if lowest[0] > x:
             lowest.clear()
             lowest.append(x)
-            print(f"low: {lowest[0]}")
 
-            if lowest[0] < sec_low[0]:
-                sec_low.append(x)
-                print(f"sec: {sec_low[0]}")
+            if sec_low[0] > lowest[0]:
+                continue
+                #sec_low.append(x)
 
         else:
             continue
+
+print(f"Lowest: {lowest}\n")
+print(f"Sec Lowest: {sec_low}")
