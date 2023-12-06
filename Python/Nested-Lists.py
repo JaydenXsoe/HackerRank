@@ -9,13 +9,27 @@ if __name__ == '__main__':
         score = float(input())
         student = [name,score]
         python_students.append(student)
+
+    lowest = []
+    sec_low = []
         
     for i in python_students:
-        lowest = 100
-        if lowest < i[1]:
-            #print(i[1])
-            lowest = i[1]
-            print(lowest)
+        x = i[1]
+
+        if not lowest:
+            lowest.append(x)
+        
+        if not sec_low:
+            sec_low.append(x)
+
+        if lowest[0] > x:
+            lowest.clear()
+            lowest.append(x)
+            print(f"low: {lowest[0]}")
+
+            if lowest[0] < sec_low[0]:
+                sec_low.append(x)
+                print(f"sec: {sec_low[0]}")
+
         else:
-            #print(lowest)
             continue
